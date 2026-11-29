@@ -4,6 +4,7 @@ This **API**, developed using **.NET 8**, adopts the principles of **Domain-Driv
 
 The **API** architecture is based on **REST**, utilizing standard **HTTP** methods for efficient and simplified communication. Additionally, it is complemented by **Swagger** documentation, which provides an interactive graphical interface for developers to easily explore and test the endpoints.
 
+
 Among the NuGet packages used, **AutoMapper** is responsible for mapping between domain objects and request/response objects, reducing the need for repetitive and manual boilerplate code. **FluentAssertions** is used in unit tests to make assertions more readable, helping write clear and understandable tests. For validations, **FluentValidation** is used to implement validation rules in a simple and intuitive way within the request classes, keeping the code clean and easy to maintain. Finally, **EntityFramework** acts as an ORM (Object-Relational Mapper) that simplifies database interactions, allowing the use of .NET objects to manipulate data directly without the need to handle raw SQL queries.
 
 ### Features

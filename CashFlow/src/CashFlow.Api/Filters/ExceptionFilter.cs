@@ -25,15 +25,21 @@ namespace CashFlow.Api.Filters
             var cashFlowException = (CashFlowException)context.Exception;
             var errorResponse = new ResponsesErrorJson(cashFlowException.GetErros());
 
-            context.HttpContext.Response.StatusCode = cashFlowException.StatusCode;
-            context.Result = new BadRequestObjectResult(errorResponse);
+            // usa o status definido pela própria exceção
+            context.Result = new ObjectResult(errorResponse)
+            {
+                StatusCode = cashFlowException.StatusCode
+            };
         }
 
         public void ThrowUnkowError(ExceptionContext context)
         {
             var errorResponse = new ResponsesErrorJson(ResourceErrorMessages.UNKNOW_ERROR);
-            context.HttpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
-            context.Result = new ObjectResult(errorResponse);
+
+            context.Result = new ObjectResult(errorResponse)
+            {
+                StatusCode = StatusCodes.Status500InternalServerError
+            };
         }
     }
 }

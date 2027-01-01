@@ -29,7 +29,6 @@ namespace CashFlow.Infrastructure.DataAccess.Repositories
 
         public async Task<List<Expense>> GetAll(User user)
         {
-            // somente leitura: AsNoTracking evita o rastreamento e melhora o desempenho
             return await _dbcontext.Expenses.AsNoTracking()
                 .Where(e => e.UserId == user.Id)
                 .ToListAsync();
@@ -50,14 +49,14 @@ namespace CashFlow.Infrastructure.DataAccess.Repositories
             _dbcontext.Expenses.Update(expense);
         }
 
-        public async Task<List<Expense>> FilterByMonth(DateOnly date)
+        public async Task<List<Expense>> FilterByMonth(User user, DateOnly date)
         {
-            var startDate = new DateTime(year: date.Year, month: date.Month, day: 1).Date;
-            var daysInMonth = DateTime.DaysInMonth(year: date.Year, month: date.Month);
-            var endDate = new DateTime(year: date.Year, month: date.Month, day: daysInMonth, hour: 23, minute: 59, second: 59);
+            var startDate = new DateTime(date.Year, date.Month, 1);
+            var daysInMonth = DateTime.DaysInMonth(date.Year, date.Month);
+            var endDate = new DateTime(date.Year, date.Month, daysInMonth, 23, 59, 59);
 
             return await _dbcontext.Expenses.AsNoTracking()
-                .Where(e => e.Date >= startDate && e.Date <= endDate)
+                .Where(e => e.UserId == user.Id && e.Date >= startDate && e.Date <= endDate)
                 .OrderBy(e => e.Date)
                 .ToListAsync();
         }

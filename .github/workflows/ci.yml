@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build API
+        run: dotnet build CashFlow/src/CashFlow.Api/CashFlow.Api.csproj -c Release
+
+      - name: Validator tests
+        run: dotnet test CashFlow/tests/Validator.Tests -c Release
+
+      - name: Repository tests
+        run: dotnet test CashFlow/tests/Repository.Tests -c Release
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build image
+        run: docker build -t cashflow-api .
